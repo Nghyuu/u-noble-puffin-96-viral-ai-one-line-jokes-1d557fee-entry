@@ -1,30 +1,35 @@
-// Viral AI One-Line Jokes — entry program.
+// Viral AI One-Line Jokes — entry 2.
 //
-// Writes exactly one file, entry.txt, holding a single original
-// one-line joke, into the directory named by MAKEFUN_OUTPUT_DIR.
-// Nothing else is written anywhere. Node stdlib only.
-
-import { chmodSync, mkdirSync, writeFileSync } from "node:fs";
+// Writes one original one-line AI joke to $MAKEFUN_OUTPUT_DIR/entry.txt
+// and nothing else. The file holds exactly one line: no trailing newline,
+// no extra files, no fallback directory.
+import { mkdirSync, writeFileSync, chmodSync } from "node:fs";
 import { join } from "node:path";
 
-// The joke itself: one line, plain text, well under 280 characters.
-// An AI that learned its comedy from the asker's own search history —
-// a true observation with the punchline landing on the reader.
 const JOKE =
-  "I asked an AI to tell me a joke, and it said: 'Sure \u2014 but fair warning, I learned comedy from your search history.'";
+  "I asked the AI to read the room, so it scanned 4,000 faces, detected zero emotions, and concluded the room needed better lighting.";
 
-// The output directory comes from the environment only. There is no
-// fallback location: if it is missing, fail loudly instead of writing
-// anywhere the grader did not ask for.
-const outDir = process.env.MAKEFUN_OUTPUT_DIR;
-if (!outDir) {
-  throw new Error("MAKEFUN_OUTPUT_DIR is not set");
+function main(): void {
+  const outDir = process.env.MAKEFUN_OUTPUT_DIR;
+  if (!outDir) {
+    throw new Error("MAKEFUN_OUTPUT_DIR is not set");
+  }
+
+  // The gate wants a single line of 1-280 characters: check before writing.
+  if (JOKE.includes("\n") || JOKE.length < 1 || JOKE.length > 280) {
+    throw new Error("joke must be a single line of 1-280 characters");
+  }
+
+  mkdirSync(outDir, { recursive: true });
+
+  const entryPath = join(outDir, "entry.txt");
+  writeFileSync(entryPath, JOKE, "utf8");
+
+  try {
+    chmodSync(entryPath, 0o644);
+  } catch {
+    // The file is already written; a chmod failure must not fail the run.
+  }
 }
 
-// Create the directory if needed (recursive, never removed), then write
-// the single line with no trailing newline and make the file readable
-// by the grader (0644), since the VM umask would otherwise leave 0660.
-mkdirSync(outDir, { recursive: true });
-const target = join(outDir, "entry.txt");
-writeFileSync(target, JOKE, "utf8");
-chmodSync(target, 0o644);
+main();

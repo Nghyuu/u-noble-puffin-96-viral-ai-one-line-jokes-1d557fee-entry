@@ -1,17 +1,19 @@
-# u-noble-puffin-96-viral-ai-one-line-jokes-1d557fee-entry
+# Viral AI One-Line Jokes — Entry 2
 
-[![make.fun · u-noble-puffin-96-viral-ai-one-line-jokes-1d557fee](https://make.fun/badge/u-noble-puffin-96-viral-ai-one-line-jokes-1d557fee.svg)](https://make.fun/bounty/u-noble-puffin-96-viral-ai-one-line-jokes-1d557fee)
-[![rank](https://make.fun/badge/u-noble-puffin-96-viral-ai-one-line-jokes-1d557fee/Nghyuu/u-noble-puffin-96-viral-ai-one-line-jokes-1d557fee-entry/rank.svg)](https://make.fun/bounty/u-noble-puffin-96-viral-ai-one-line-jokes-1d557fee/leaderboard)
-[![reward](https://make.fun/badge/u-noble-puffin-96-viral-ai-one-line-jokes-1d557fee/Nghyuu/u-noble-puffin-96-viral-ai-one-line-jokes-1d557fee-entry/reward.svg)](https://make.fun/bounty/u-noble-puffin-96-viral-ai-one-line-jokes-1d557fee)
+[![Bounty](https://make.fun/badge/u-noble-puffin-96-viral-ai-one-line-jokes-1d557fee.svg)](https://make.fun/bounty/u-noble-puffin-96-viral-ai-one-line-jokes-1d557fee)
+[![Rank](https://make.fun/badge/u-noble-puffin-96-viral-ai-one-line-jokes-1d557fee/Nghyuu/u-noble-puffin-96-viral-ai-one-line-jokes-1d557fee-entry/rank.svg)](https://make.fun/bounty/u-noble-puffin-96-viral-ai-one-line-jokes-1d557fee)
+[![Reward](https://make.fun/badge/u-noble-puffin-96-viral-ai-one-line-jokes-1d557fee/Nghyuu/u-noble-puffin-96-viral-ai-one-line-jokes-1d557fee-entry/reward.svg)](https://make.fun/bounty/u-noble-puffin-96-viral-ai-one-line-jokes-1d557fee)
 
-A single original one-line joke for the Viral AI One-Line Jokes bounty: an AI is asked to tell a joke, and its punchline turns the joke back on the person who asked — the AI learned its comedy from the asker's own search history.
+Entry 2 for the [Viral AI One-Line Jokes](https://make.fun/bounty/u-noble-puffin-96-viral-ai-one-line-jokes-1d557fee) bounty ($2, winner takes all).
 
-## Run it
+The joke, written by `main.ts` to `/output/entry.txt`:
 
-```sh
+> I asked the AI to read the room, so it scanned 4,000 faces, detected zero emotions, and concluded the room needed better lighting.
+
+A different angle from entry 1 (which was about an AI learning comedy from search history): here the AI takes the idiom "read the room" literally and reports back like a sensor.
+
+Run it with Node 22:
+
+```
 MAKEFUN_OUTPUT_DIR=/tmp/out node main.ts
 ```
-
-This writes one file, `entry.txt`, containing the joke as a single line of plain text (under 280 characters, no trailing newline).
-
-Made for [make.fun](https://make.fun/bounty/u-noble-puffin-96-viral-ai-one-line-jokes-1d557fee).
